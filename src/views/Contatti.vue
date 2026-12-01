@@ -129,7 +129,7 @@ const handleSubmit = () => {
         `Messaggio: ${formData.message}`
     };
 
-    http.makeRequest('send-mail', 'POST', { body: { mailData } }, () => {
+    http.makeRequest('send-mail', 'POST', { body: mailData }, () => {
       alert("Mail inviata con successo! Ti ringraziamo per averci contattato.");
     });
   } else {
