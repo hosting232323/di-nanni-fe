@@ -10,16 +10,16 @@
       </div>
       <hr class="mobile-separator" v-if="isMobile">
       <div class="share-buttons">
-        <a :href="shareUrl('facebook')" target="_blank" class="share-button"><span class="mdi mdi-facebook"
-            style="color: #1877f2;"></span></a>
-        <a :href="shareUrl('twitter')" target="_blank" class="share-button"><span class="mdi mdi-twitter"
-            style="color: #1da1f2;"></span></a>
-        <a :href="shareUrl('whatsapp')" target="_blank" class="share-button"><span class="mdi mdi-whatsapp"
-            style="color: #2eb943;"></span></a>
-        <a :href="shareUrl('linkedin')" target="_blank" class="share-button"><span class="mdi mdi-linkedin"
-            style="color: #007ebb;"></span></a>
-        <a :href="shareUrl('email')" target="_blank" class="share-button"><span class="mdi mdi-email"
-            style="color: #000;"></span></a>
+        <a :href="shareUrl('facebook')" target="_blank" class="share-button"><MdiIcon :path="mdiFacebook"
+            style="color: #1877f2;" /></a>
+        <a :href="shareUrl('twitter')" target="_blank" class="share-button"><MdiIcon :path="mdiTwitter"
+            style="color: #1da1f2;" /></a>
+        <a :href="shareUrl('whatsapp')" target="_blank" class="share-button"><MdiIcon :path="mdiWhatsapp"
+            style="color: #2eb943;" /></a>
+        <a :href="shareUrl('linkedin')" target="_blank" class="share-button"><MdiIcon :path="mdiLinkedin"
+            style="color: #007ebb;" /></a>
+        <a :href="shareUrl('email')" target="_blank" class="share-button"><MdiIcon :path="mdiEmail"
+            style="color: #000;" /></a>
       </div>
       <hr class="mobile-separator" v-if="isMobile">
     </div>
@@ -28,7 +28,7 @@
     <div v-html="renderedContent" class="markdown-content"></div>
     <div v-if="post.files?.find(p => p.type == 'dinanni')" class="post-video-wrapper">
       <div class="post-video-label">
-        <span class="mdi mdi-play-circle-outline"></span>
+        <MdiIcon :path="mdiPlayCircleOutline" />
         Video
       </div>
       <div class="post-video-card" @mouseenter="showControls = true" @mouseleave="showControls = false">
@@ -40,7 +40,7 @@
 
         <div class="vp-overlay" v-show="!isPlaying" @click="togglePlay">
           <div class="vp-big-play">
-            <span class="mdi mdi-play" style="font-size: 34px; color: #fff; margin-left: 3px;"></span>
+            <MdiIcon :path="mdiPlay" style="font-size: 34px; color: #fff; margin-left: 3px;" />
           </div>
         </div>
 
@@ -50,15 +50,15 @@
           </div>
           <div class="vp-bottom">
             <button class="vp-btn" @click="togglePlay">
-              <span :class="isPlaying ? 'mdi mdi-pause' : 'mdi mdi-play'"></span>
+              <MdiIcon :path="isPlaying ? mdiPause : mdiPlay" />
             </button>
             <button class="vp-btn" @click="toggleMute">
-              <span :class="isMuted ? 'mdi mdi-volume-off' : 'mdi mdi-volume-high'"></span>
+              <MdiIcon :path="isMuted ? mdiVolumeOff : mdiVolumeHigh" />
             </button>
             <input type="range" class="vp-vol-slider" min="0" max="1" step="0.05" v-model="volume" @input="setVolume" />
             <span class="vp-time">{{ currentTimeFormatted }} / {{ durationFormatted }}</span>
             <button class="vp-btn" @click="toggleFullscreen">
-              <span class="mdi mdi-fullscreen"></span>
+              <MdiIcon :path="mdiFullscreen" />
             </button>
           </div>
         </div>
@@ -68,6 +68,8 @@
 </template>
 
 <script setup>
+import { mdiEmail, mdiFacebook, mdiFullscreen, mdiLinkedin, mdiPause, mdiPlay, mdiPlayCircleOutline, mdiTwitter, mdiVolumeHigh, mdiVolumeOff, mdiWhatsapp } from '@mdi/js';
+import MdiIcon from '@/components/MdiIcon.vue';
 import { marked } from 'marked';
 import { ref, computed } from 'vue';
 import http from '@/utils/http';

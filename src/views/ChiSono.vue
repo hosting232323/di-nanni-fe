@@ -7,7 +7,7 @@
         dot-color="#7D2636"
       > 
         <template v-slot:icon>
-          <v-icon size="18" color="white">{{ element.icon }}</v-icon>
+          <v-icon size="18" color="white" :icon="element.icon" />
         </template>
 
         <template v-slot:opposite>
@@ -32,7 +32,7 @@
         dot-color="#7D2636"
       > 
         <template v-slot:icon>
-          <v-icon size="20" color="white">{{ element.icon }}</v-icon>
+          <v-icon size="20" color="white" :icon="element.icon" />
         </template>
         <div>
           <h1 class="text-h3 font-weight-bold text-primary mb-4" style="font-size: 30px !important;">{{ element.title }}</h1>
@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { mdiAccountHeart, mdiBookOpenPageVariant, mdiStethoscope } from '@mdi/js';
 import mobile from '@/utils/mobile';
 import { useHead } from '@unhead/vue';
 import { seoFor } from '@/utils/seo.routes';
@@ -68,7 +69,7 @@ const elements = [
       "<br>Integro la medicina tradizionale con tecniche complementari per offrire un approccio completo alla salute. Credo in un percorso di cura personalizzato, che tenga conto delle esigenze specifiche di ogni paziente." +
       "<br>La mia missione è migliorare la qualità della vita attraverso un approccio scientifico ma allo stesso tempo umano.",
     src: img1,
-    icon: "mdi-account-heart",
+    icon: mdiAccountHeart,
     dotColor: "deep-purple-lighten-1"
   },
   {
@@ -76,7 +77,7 @@ const elements = [
     description: "Il mio approccio terapeutico combina la medicina tradizionale con metodologie integrate. Durante la prima visita, effettuo un'analisi approfondita dello stato di salute del paziente, valutando sintomi, stile di vita, abitudini alimentari e tanto altro." +
       "<br>Dopo aver raccolto tutte le informazioni necessarie, propongo un piano terapeutico personalizzato, un vero e proprio percorso che può includere trattamenti di medicina convenzionale e tecniche complementari (principalmente agopuntura e fitoterapia, ma non solo).",
     src: img2,
-    icon: "mdi-stethoscope",
+    icon: mdiStethoscope,
     dotColor: "teal-darken-2"
   },
   {
@@ -84,7 +85,7 @@ const elements = [
     description: "Per me sono fondamentali l'ascolto e l'empatia per creare una relazione di fiducia con i pazienti e accompagnarli nel loro percorso di benessere (preventivo e terapeutico)." +
       "<br>Oggi esercito a Bari e mi dedico alla cura dei pazienti con un metodo che valorizza sia la medicina scientifica sia le terapie alternative, cercando sempre il miglior equilibrio tra corpo e mente. Il mio percorso di formazione e le esperienze professionali mi hanno portato a sviluppare una visione olistica della medicina, che metto in pratica ogni giorno per aiutare i miei pazienti.",
     src: img4,
-    icon: "mdi-book-open-page-variant",
+    icon: mdiBookOpenPageVariant,
     dotColor: "amber-darken-2"
   },
   {
@@ -93,7 +94,7 @@ const elements = [
       "<br>L'obiettivo del percorso che effettuo con i pazienti non è solo curare le malattie, ma anche fare prevenzione avendo come obiettivo il benessere della persona." +
       "<br>Se desideri un percorso personalizzato che prenda in considerazione le tue esigenze, contattami per scoprire insieme come posso aiutarti.",
     src: img3,
-    icon: "mdi-book-open-page-variant",
+    icon: mdiBookOpenPageVariant,
     dotColor: "green-darken-1"
   }
 ]

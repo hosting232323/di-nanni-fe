@@ -4,10 +4,10 @@
     <div class="review-wrapper position-relative">
       <div class="outer-container">
         <v-btn class="arrow-button prev-arrow" icon @click="prevSlide" :disabled="windowIndex === 0">
-          <v-icon>mdi-chevron-left</v-icon>
+          <v-icon :icon="mdiChevronLeft" />
         </v-btn>
         <v-btn class="arrow-button next-arrow" icon @click="nextSlide" :disabled="windowIndex === groupedReviews.length - 1">
-          <v-icon>mdi-chevron-right</v-icon>
+          <v-icon :icon="mdiChevronRight" />
         </v-btn>
         <v-window v-model="windowIndex" class="mt-4 carousel-window">
           <v-window-item v-for="(group, index) in groupedReviews" :key="index">
@@ -22,9 +22,9 @@
                       <div class="font-weight-bold reviewer-name">{{ review.name }}</div>
                       <div class="stars-container">
                         <template v-for="n in 5" :key="n">
-                          <v-icon v-if="review.rating >= n" color="#FFD700" size="20">mdi-star</v-icon>
-                          <v-icon v-else-if="review.rating >= n - 0.5" color="#FFD700" size="20">mdi-star-half-full</v-icon>
-                          <v-icon v-else color="#C0C0C0" size="20">mdi-star-outline</v-icon>
+                          <v-icon v-if="review.rating >= n" color="#FFD700" size="20" :icon="mdiStar" />
+                          <v-icon v-else-if="review.rating >= n - 0.5" color="#FFD700" size="20" :icon="mdiStarHalfFull" />
+                          <v-icon v-else color="#C0C0C0" size="20" :icon="mdiStarOutline" />
                         </template>
                       </div>
                     </div>
@@ -41,6 +41,7 @@
 </template>
 
 <script setup>
+import { mdiChevronLeft, mdiChevronRight, mdiStar, mdiStarHalfFull, mdiStarOutline } from '@mdi/js';
 import { onMounted, onBeforeUnmount, ref, computed, watch } from 'vue';
 
 const windowIndex = ref(0);

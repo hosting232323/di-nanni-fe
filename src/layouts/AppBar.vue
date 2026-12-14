@@ -2,7 +2,7 @@
   <v-app-bar v-if="isMobile" elevation="0" :class="['custom-appbar', { 'appbar--fused': fused }]">
     <v-container class="d-flex align-center justify-space-between">
       <v-btn icon class="menu-btn" aria-label="Apri il menu" @click="drawer = !drawer">
-        <v-icon>mdi-menu</v-icon>
+        <v-icon :icon="mdiMenu" />
       </v-btn>
       <router-link to="/" class="logo-link" aria-label="Home">
         <img src="@/assets/logo.png" alt="" height="45" />
@@ -28,9 +28,7 @@
             <template v-slot:activator="{ props }">
               <v-btn v-bind="props" variant="text" class="nav-item" :to="item.route">
                 <i>{{ item.text }}</i>
-                <v-icon v-if="item.submenu && item.submenu.length > 0" size="16">
-                  mdi-chevron-down
-                </v-icon>
+                <v-icon v-if="item.submenu && item.submenu.length > 0" size="16" :icon="mdiChevronDown" />
               </v-btn>
             </template>
             <v-list v-if="item.submenu && item.submenu.length > 0" class="submenu-list">
@@ -91,6 +89,7 @@
 </template>
 
 <script setup>
+import { mdiChevronDown, mdiMenu } from '@mdi/js';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
 import mobile from '@/utils/mobile';
