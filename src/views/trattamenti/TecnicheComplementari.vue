@@ -7,7 +7,7 @@
 		<v-container>
       <div class="pagination-indicator d-flex justify-center align-items-center mt-3">
 				<v-btn icon @click="goToPrevPage" :disabled="window === 0">
-					<v-icon>mdi-chevron-left</v-icon>
+					<v-icon :icon="mdiChevronLeft" />
 				</v-btn>
 				<div class="dots-container d-flex justify-center">
 					<span
@@ -18,7 +18,7 @@
 					></span>
 				</div>
 				<v-btn icon @click="goToNextPage" :disabled="window === tecniche.length - 1">
-					<v-icon>mdi-chevron-right</v-icon>
+					<v-icon :icon="mdiChevronRight" />
 				</v-btn>
 			</div>
 			<v-window v-model="window">
@@ -44,6 +44,7 @@
 </template>
 
 <script setup>
+import { mdiChevronLeft, mdiChevronRight } from '@mdi/js';
 import mobile from "@/utils/mobile";
 import { ref } from 'vue'
 

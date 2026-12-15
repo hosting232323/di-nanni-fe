@@ -8,10 +8,15 @@
   >
     <span class="booking-fab-label">Prenota una visita</span>
     <span class="booking-fab-icon">
-      <span class="mdi mdi-calendar-check"></span>
+      <MdiIcon :path="mdiCalendarCheck" />
     </span>
   </a>
 </template>
+
+<script setup>
+import { mdiCalendarCheck } from '@mdi/js';
+import MdiIcon from '@/components/MdiIcon.vue';
+</script>
 
 <style scoped>
 .booking-fab {

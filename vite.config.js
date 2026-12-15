@@ -28,7 +28,7 @@ export default defineConfig({
         families: [
           {
             name: 'Roboto',
-            styles: 'wght@300;400;500;700'
+            styles: 'ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900'
           }
         ]
       }

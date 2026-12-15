@@ -9,19 +9,19 @@
 
         <div class="contact-links mt-6 mb-6">
           <a href="tel:+393792185146" class="contact-link">
-            <v-icon class="contact-icon">mdi-phone</v-icon> +39 379 218 5146
+            <v-icon class="contact-icon" :icon="mdiPhone" /> +39 379 218 5146
           </a>
           <a href="https://wa.me/+393792185146" class="contact-link">
-            <v-icon class="contact-icon">mdi-whatsapp</v-icon> Chatta su WhatsApp
+            <v-icon class="contact-icon" :icon="mdiWhatsapp" /> Chatta su WhatsApp
           </a>
         </div>
 
         <div class="social-buttons">
           <v-btn icon href="https://www.instagram.com/dott.ssa_dorianadinanni" target="_blank" class="social-btn">
-            <v-icon size="28" color="#E1306C">mdi-instagram</v-icon>
+            <v-icon size="28" color="#E1306C" :icon="mdiInstagram" />
           </v-btn>
           <v-btn icon href="https://www.facebook.com/inphytoveritas" target="_blank" class="social-btn">
-            <v-icon size="28" color="#1877F2">mdi-facebook</v-icon>
+            <v-icon size="28" color="#1877F2" :icon="mdiFacebook" />
           </v-btn>
         </div>
         <Map :class="['mt-6', isMobile ? 'mb-6' : '']" />
@@ -95,6 +95,7 @@
 </template>
 
 <script setup>
+import { mdiFacebook, mdiInstagram, mdiPhone, mdiWhatsapp } from '@mdi/js';
 import { useHead } from '@unhead/vue';
 import { seoFor } from '@/utils/seo.routes';
 import { ref, reactive } from 'vue';
