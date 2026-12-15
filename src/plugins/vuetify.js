@@ -1,4 +1,5 @@
 import 'vuetify/styles';
+import '@/styles/legacy.css';
 
 import { createVuetify } from 'vuetify';
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
