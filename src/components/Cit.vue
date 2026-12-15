@@ -1,14 +1,16 @@
 <template>
   <div class="cit-band">
     <v-container class="padding-fix cit-container">
-      <span class="mdi mdi-format-quote-open cit-mark cit-mark-open"></span>
+      <MdiIcon :path="mdiFormatQuoteOpen" class="cit-mark cit-mark-open" />
       <p class="cit-title">{{ text }}</p>
-      <span class="mdi mdi-format-quote-close cit-mark cit-mark-close"></span>
+      <MdiIcon :path="mdiFormatQuoteClose" class="cit-mark cit-mark-close" />
     </v-container>
   </div>
 </template>
 
 <script setup>
+import { mdiFormatQuoteClose, mdiFormatQuoteOpen } from '@mdi/js';
+import MdiIcon from '@/components/MdiIcon.vue';
 const props = defineProps(['text'])
 </script>
 

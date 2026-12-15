@@ -4,33 +4,33 @@
     <v-row class="d-flex justify-center">
       <v-col cols="12" sm="4" md="4" :class="['d-flex', 'justify-center', 'flex-column', { 'align-center': isMobile }]">
           <p class="d-flex align-center" style="margin-bottom: 20px; width: 250px;">
-            <span class="mdi mdi-map-marker-outline icon"></span>
+            <MdiIcon :path="mdiMapMarkerOutline" class="icon" />
             Via Corfù 13, 70121 Bari
           </p>
           <p class="d-flex align-center" style="margin-bottom: 20px; width: 250px;">
-            <span class="mdi mdi-calendar-blank-outline icon"></span>
+            <MdiIcon :path="mdiCalendarBlankOutline" class="icon" />
             <span>Dal <strong>lunedì</strong> al <strong>sabato</strong><br><i>solo su appuntamento</i></span>
           </p>
           <div style="width: 250px;">
             <p class="d-flex align-center">
-              <span class="mdi mdi-information-outline icon"></span>
+              <MdiIcon :path="mdiInformationOutline" class="icon" />
               Per info e prenotazioni:
             </p>
             <ul>
               <li>
-                <span class="mdi mdi-phone-outline icon"></span><a href="tel:+393792185146"><i>Chiamami</i></a>
+                <MdiIcon :path="mdiPhoneOutline" class="icon" /><a href="tel:+393792185146"><i>Chiamami</i></a>
               </li>
               <li>
-                <span class="mdi mdi-whatsapp icon"></span><a href=""><i>Scrivimi su Whatsapp</i></a>
+                <MdiIcon :path="mdiWhatsapp" class="icon" /><a href=""><i>Scrivimi su Whatsapp</i></a>
               </li>
               <li>
-                <span class="mdi mdi-pencil-outline icon"></span><a href=""><i>Compila il form</i></a>
+                <MdiIcon :path="mdiPencilOutline" class="icon" /><a href=""><i>Compila il form</i></a>
               </li>
             </ul>
           </div>
           <div class="d-flex justify-center">
-            <a href="https://www.instagram.com/dott.ssa_dorianadinanni" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="mdi mdi-instagram social"></span></a>
-            <a href="https://www.facebook.com/inphytoveritas" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span class="mdi mdi-facebook social"></span></a>
+            <a href="https://www.instagram.com/dott.ssa_dorianadinanni" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><MdiIcon :path="mdiInstagram" class="social" /></a>
+            <a href="https://www.facebook.com/inphytoveritas" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><MdiIcon :path="mdiFacebook" class="social" /></a>
           </div>
       </v-col>
       <v-col cols="12" sm="6"  md="8">
@@ -43,6 +43,8 @@
 </template>
 
 <script setup>
+import { mdiCalendarBlankOutline, mdiFacebook, mdiInformationOutline, mdiInstagram, mdiMapMarkerOutline, mdiPencilOutline, mdiPhoneOutline, mdiWhatsapp } from '@mdi/js';
+import MdiIcon from '@/components/MdiIcon.vue';
 import { ref } from 'vue';
 import mobile from '@/utils/mobile';
 import Map from '@/components/Map';
